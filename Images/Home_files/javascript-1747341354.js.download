@@ -1,0 +1,48 @@
+$(function() {
+    //cache a reference to the tabs
+    var tabs = $('#ez__tabs li');
+    var tabsc = $('#ez__tabsContent > div');
+
+    //on click to tab, turn it on, and turn previously-on tab off
+    tabs.click(function() { 
+        $(this).addClass('on').siblings('.on').removeClass('on'); 
+        console.log($(this).index());
+        var index = $(this).index();
+        index = index + 1;
+        $("#ez__tabsContent .ez_tab").removeClass('on');
+        $("#ez__tabsContent > div:nth-child("+index+")").addClass('on');
+    });
+    tabsc.click(function() { $(this).addClass('on').siblings('.on').removeClass('on'); });
+
+    // Pause default video
+    var myVideo = document.getElementById("ez__defaultVideo"); 
+    $("#ez__triggerpopup").on('click', function(){
+        myVideo.pause();
+    });
+});
+
+$(function() {
+    //cache a reference to the tabs
+    var tabs = $('#ez__tabs_jobs li');
+  var intern = $('.toggle-intern');
+    var grad = $('.toggle-newgrad');
+
+    //on click to tab, turn it on, and turn previously-on tab off
+    tabs.click(function() { 
+        $(this).addClass('on').siblings('.on').removeClass('on'); 
+        console.log($(this).index());
+        var index = $(this).index();
+     switch(index){
+       case 0: intern.removeClass('hidden');
+         		grad.addClass('hidden');
+          break;
+         
+       case 1: intern.addClass('hidden');
+         		grad.removeClass('hidden');
+          break;
+     }
+              index = index + 1;
+    });
+    tabsc.click(function() { $(this).addClass('on').siblings('.on').removeClass('on'); });
+
+});

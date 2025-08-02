@@ -1,0 +1,26 @@
+@import url("/assets/sites/themes/modern_bs4-8e35c021.css");
+
+/* Workaround for a Chrome bug: html5 validation + scrolling to the error on form submit doesn't work : https://issues.chromium.org/issues/40196176 */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: auto;
+  }
+}
+
+.posts-cards .card-columns {
+  display: grid;
+  grid-template-columns: auto auto auto;
+}
+
+@media (min-width: 768px) {
+  .posts-cards .card-columns {
+    column-gap: 1.25rem;
+  }
+}
+
+@media (max-width: 991px) {
+  .posts-cards .card-columns {
+    grid-template-columns: auto;
+  }
+}
+/* nudge */
